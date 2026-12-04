@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, heroBands, pillars, metrics, projects, lockedProject, timeline, about } from '../data';
+import voyage from '../voyage.json';
+
+const cfg = JSON.stringify({
+  video: '/media/voyage-scrub.mp4',
+  bytes: voyage.bytes,
+  poster: '/media/voyage-poster.jpg',
+  chapters: voyage.chapters,
+});
+const stills = [0, 1, 2, 3];
+const last = heroBands.length - 1;
+---
+<Base home>
+  <div slot="background" class="bg" aria-hidden="true" data-voyage={cfg}>
+    <div class="poster"></div>
+    {stills.map((i) => <div class="still" data-src={`/media/voyage-still-${i}.jpg`}></div>)}
+    <video preload="none" muted playsinline tabindex="-1"></video>
+    <div class="scrim"></div>
+    <div class="whiteout"></div>
+    <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" /><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)" /></svg>
+  </div>
+
+  <section class="v-hero" aria-label="Introduction" data-still="0">
+    <div class="v-hero-pin">
+      {heroBands.map((b, i) => (
+        <div class="band band--drift" data-a={b.a} data-b={b.b} style={b.pos}>
+          {b.kicker && <span class="mono kicker">{b.kicker}</span>}
+          {i === last ? <h1 class="line" data-split>{b.text}</h1> : <p class="line" data-split>{b.text}</p>}
+          {i === last && (
+            <>
+              <p class="sub">{site.sub}</p>
+              <div class="cta-row"><a class="btn btn-accent" href="#projets">Voir mon travail</a><a class="btn btn-ghost" href={site.cv} target="_blank" rel="noopener">Télécharger le CV</a></div>
+            </>
+          )}
+        </div>
+      ))}
+      <div class="band band--static">
+        <div class="wrap" style="padding:0;text-shadow:var(--tshadow)">
+          <p class="mono" style="color:var(--sky)">{site.name} · {site.role}</p>
+          <h1 style="font-size:clamp(38px,9vw,60px);max-width:14ch">{site.title}<span style="color:var(--accent)">.</span></h1>
+          <p style="color:var(--on-dark-2);font-size:18px">{site.sub}</p>
+          <div class="cta-row"><a class="btn btn-accent" href="#projets">Voir mon travail</a><a class="btn btn-ghost" href={site.cv} target="_blank" rel="noopener">Télécharger le CV</a></div>
+        </div>
+      </div>
+      <a class="cue mono" href="#expertise">Défiler <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <span class="hero-end" aria-hidden="true"></span>
+
+  <main id="main" tabindex="-1">
+    <section class="chapter" id="expertise" data-chapter="1" data-still="1">
+      <div class="wrap">
+        <header class="chapter-head rv"><span class="eyebrow mono">01 · Ce que je fais</span><h2>Trois terrains, une même exigence : que ça tienne en conditions réelles.</h2></header>
+        <div class="pillars grp">
+          {pillars.map((p) => (
+            <article class="pillar rv">
+              <span class="mono pillar-code">{p.code}</span><h3>{p.title}</h3><p>{p.text}</p>
+              <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="metrics" aria-label="Quelques chiffres">
+        <div class="wrap metrics-grid grp">
+          {metrics.map((m) => (
+            <div class="metric rv"><p class="metric-value"><span>{m.pre}</span><span data-count={m.n}>{m.n}</span><span>{m.suf}</span></p><p class="metric-label">{m.label}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--light" id="projets" data-chapter="2" data-still="2">
+      <div class="wrap">
+        <header class="chapter-head sec-head--split rv" style="display:flex"><div><span class="eyebrow mono">02 · Les preuves</span><h2>Projets</h2></div><p class="sec-note">Travaux académiques publiés avec leur code. Les missions client restent confidentielles.</p></header>
+        <div class="proj-grid grp">
+          {projects.map((p) => (
+            <article class="proj rv">
+              <span class="mono proj-cat">{p.cat}</span>
+              <h3><a class="proj-main" href={`/projets/${p.slug}`}>{p.title}</a></h3>
+              <p class="proj-goal">{p.goal}</p><p>{p.text}</p>
+              <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+              <span class="proj-links mono"><a href={p.code} target="_blank" rel="noopener">Code ↗</a><a href={p.paper} target="_blank" rel="noopener">Papier ↗</a><span class="proj-read">Lire l’étude →</span></span>
+            </article>
+          ))}
+          <div class="proj proj--locked rv"><span class="mono proj-cat">{lockedProject.cat}</span><h3>{lockedProject.title}</h3><p class="proj-goal">{lockedProject.goal}</p><p>{lockedProject.text}</p><span class="proj-more mono">Confidentiel</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="parcours" data-chapter="3" data-still="3">
+      <div class="wrap">
+        <header class="chapter-head rv"><span class="eyebrow mono">03 · Le parcours</span><h2>De la propulsion à l’IA, sans changer d’exigence.</h2></header>
+        <div class="panel timeline-panel rv">
+          <ol class="timeline">
+            <span class="tl-rail" aria-hidden="true"><span class="tl-fill"></span></span>
+            {timeline.map((t) => (
+              <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><p class="mono tl-meta">{t.meta}{t.now && <span class="now-badge">Actuel</span>}</p><h3>{t.title} <span class="tl-org">· {t.org}</span></h3><p>{t.text}</p></li>
+            ))}
+          </ol>
+        </div>
+        <div class="panel about-panel rv" style="margin-top:28vh">
+          <div class="about">
+            <div class="about-photo"><img src="/media/portrait.webp" alt="Portrait de Bilal Delais" width="720" height="900" loading="lazy" decoding="async" /></div>
+            <div>
+              <span class="eyebrow mono">04 · Au-delà du code</span>
+              <h2 style="color:var(--on-dark)">Ce qui me garde affûté.</h2>
+              {about.paragraphs.map((p) => <p>{p}</p>)}
+              <ul class="tags">{about.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-still="3">
+      <div class="wrap contact-inner rv">
+        <span class="eyebrow mono" style="color:var(--sky)">05 · Travaillons ensemble</span>
+        <h2 style="text-shadow:var(--tshadow)">Construisons quelque chose de fiable.</h2>
+        <p style="text-shadow:var(--tshadow)">Une mission IA, un poste d’ingénieur, une question ? Écrivez-moi.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href={`mailto:${site.email}`}>Écrivez-moi</a>
+          <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href={site.github} target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href={site.cv} target="_blank" rel="noopener">CV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/voyage.js"></script>
+</Base>

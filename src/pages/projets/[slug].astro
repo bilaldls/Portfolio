@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={`${p.title} · Bilal Delais`} description={p.goal}>
+  <div slot="background" class="case-bg" aria-hidden="true" style="background-image:url('/media/voyage-still-3.jpg')"></div>
+  <main id="main" tabindex="-1" class="case">
+    <div class="wrap case-wrap">
+      <a class="mono back" href="/#projets">← Tous les projets</a>
+      <p class="mono proj-cat">{p.cat}</p>
+      <h1>{p.title}</h1>
+      <p class="case-goal">{p.goal}</p>
+      <p class="mono case-credits">{p.credits}</p>
+      <div class="case-panel">
+        <section><h2>Le problème</h2><p>{p.context}</p></section>
+        <section><h2>La méthode</h2><p>{p.method}</p></section>
+        <section>
+          <h2>Les résultats</h2>
+          <ul class="case-results">{p.results.map((r) => <li>{r}</li>)}</ul>
+        </section>
+        <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-accent" href={p.code} target="_blank" rel="noopener">Voir le code</a>
+        <a class="btn btn-ghost" href={p.paper} target="_blank" rel="noopener">Lire le papier (PDF)</a>
+        <a class="btn btn-ghost" href="/#projets">Retour aux projets</a>
+      </div>
+    </div>
+  </main>
+</Base>

@@ -1,48 +1,52 @@
 # Portfolio — Bilal Delais
 
-Personal portfolio built with **HTML / CSS / JavaScript** and deployed on **Vercel**.
-It showcases my work in Artificial Intelligence and Machine Learning, along with my academic and professional background.
+Personal portfolio built with **Astro** and deployed on **Vercel**.
+AI engineer for critical systems: space, industry, finance.
 
 🔗 **Live site:** [bilaldelais.com](https://bilaldelais.com)
 
 ## Features
 
-- Single-page design, modern and fully responsive (mobile-first)
-- French / English language toggle (preference saved across visits)
-- Clickable project cards opening a detail modal (extended description, GitHub link and PDF report when available)
-- Self-hosted **Lora** serif typeface — no external font dependency
-- Smooth scroll-reveal animations and a minimalist, high-contrast design
+- Scroll-driven background video for the whole page: a continuous descent from orbit to a coastline at dawn, split into one chapter per section
+- Projects section on a scroll-driven white "cloud" layer, with dark text for readability
+- One case-study page per project (`/projets/<slug>`), with links to the code and the PDF paper
+- Static fallback on phones and with reduced motion: one still image per chapter, no video download
+- Self-hosted fonts (Lora, Geist, Geist Mono), no external dependency at runtime
 
 ## Project Structure
 
 ```
 /
-├── index.html
-├── styles.css
-├── script.js
-└── assets/
-    ├── fonts/                  # Self-hosted Lora (variable + italic)
-    ├── images/                 # Portraits, campus and team photos
-    ├── reports/                # Project PDF reports
-    ├── CV_Bilal_Delais.pdf     # Résumé (FR)
-    └── CV_Bilal_Delais_EN.pdf  # Résumé (EN)
+├── astro.config.mjs
+├── src/
+│   ├── data.ts                 # All site content (edit text here)
+│   ├── voyage.json             # Video chapter timings and size
+│   ├── layouts/Base.astro      # <head>, header, footer
+│   ├── pages/index.astro       # Home page
+│   ├── pages/projets/[slug].astro
+│   ├── scripts/voyage.js       # Scroll → video scrub, white layer, reveals
+│   └── styles/site.css
+└── public/
+    ├── media/                  # Background video, posters, stills, fonts, portrait
+    └── assets/                 # CVs and PDF reports (URLs kept from the previous site)
+```
+
+## Development
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs dist/
 ```
 
 ## Deployment
 
-The website is deployed with **Vercel**:
-
-- Automatic builds on each Git push
-- Fast, optimized static hosting
-- Production branch: `main`
+Vercel detects Astro automatically: build command `astro build`, output `dist/`. Production branch: `main`.
 
 ## Technologies Used
 
-- HTML5
-- CSS3 (custom properties, responsive grid, no framework)
-- Vanilla JavaScript (no dependencies)
-- Lora (self-hosted, SIL Open Font License)
-- OpenAI Codex
+- Astro, vanilla JavaScript
+- Background video generated with AI (Higgsfield: Hailuo 2.3 and MiniMax H3)
 - Claude Code
 - Vercel
 

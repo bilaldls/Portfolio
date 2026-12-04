@@ -1,2 +1,10 @@
 # Config locale de Claude Code (autorisations, launch.json de preview)
 .claude/
+
+# Astro
+node_modules/
+dist/
+.astro/
+
+# macOS
+.DS_Store
