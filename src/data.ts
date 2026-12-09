@@ -29,26 +29,24 @@ export const site = typo({
   role: 'Ingénieur IA',
   url: 'https://bilaldelais.com',
   title: 'Bilal Delais · Ingénieur IA, machine learning et IA générative',
-  description: 'Ingénieur IA : deep learning industriel, agents IA et LLM déployés chez des clients, IA pour le spatial. Ouvert aux CDI et aux missions.',
+  description: 'Ingénieur IA : agents IA et LLM déployés chez des clients, deep learning industriel, recherche appliquée. Ouvert aux CDI et aux missions.',
   email: 'delaisbilal@gmail.com',
   phone: '+33 6 77 61 91 91',
   linkedin: 'https://www.linkedin.com/in/bilal-delais-8903b518b/',
   github: 'https://github.com/bilaldls',
   cv: '/assets/CV_Bilal_Delais.pdf',
   cvEn: '/assets/CV_Bilal_Delais_EN.pdf',
-  heroTitle: 'Salut, je suis Bilal, ingénieur IA.',
-  heroSub: 'Je construis des modèles et des agents qui tiennent en conditions réelles : de l’usine au cabinet de conseil, jusqu’à l’orbite.',
+  heroTitle: 'Salut, moi c’est Bilal, ingénieur IA et apprenti sportif.',
+  heroSub: 'Je construis des modèles et des agents IA. À côté, je prends soin de mon corps et je pousse mes limites physiques.',
   updated: 'décembre 2026',
 });
 
-// ───────── Site : bandeau, piliers, chiffres ─────────
-
-export const orgs = ['ArianeGroup', 'Charlie Finance', 'Ochralab', 'Agena Space', 'IMT Mines Alès', 'Armée de Terre'];
+// ───────── Site : piliers, chiffres ─────────
 
 export const pillars = typo([
   { code: 'P-01', title: 'Deep learning industriel', text: 'Détection d’anomalies sur des séries temporelles de bancs d’essai moteurs-fusées, avec très peu d’exemples d’anomalies réelles.', tags: ['PyTorch', 'TranAD', 'LSTM-AE', 'SHAP'] },
   { code: 'P-02', title: 'Agents IA en production', text: 'Assistants LLM et agents branchés sur les vraies données d’une équipe, déployés et utilisés au quotidien.', tags: ['Claude API', 'RAG', 'Tool use', 'Ollama'] },
-  { code: 'P-03', title: 'IA pour le spatial', text: 'Mon cap : l’IA au service des opérations et de l’autonomie des engins spatiaux, de l’orbite au banc d’essai.', tags: ['SGP4', 'Transformer', 'Données TLE'] },
+  { code: 'P-03', title: 'Recherche appliquée', text: 'Vision, imagerie médicale, mécanique orbitale : des sujets différents, la même méthode, du protocole d’évaluation au code publié.', tags: ['Transformer', 'Few-shot', 'ViT'] },
 ]);
 
 export const metrics = typo([
@@ -59,7 +57,7 @@ export const metrics = typo([
 ]);
 
 // ───────── Projets (site, puis lignes du CV) ─────────
-// L'ordre de ce tableau est l'ordre d'affichage : le numéro de figure en découle (Figure 1, 2, 3, 4).
+// L'ordre de ce tableau est l'ordre d'affichage : le numéro de figure en découle (Figure 1, 2, 3…).
 // Un projet avec « sections » a sa page d'étude de cas (/projets/<slug>).
 // « cv » : la ligne du projet sur le CV, **titre en gras** puis le texte.
 
@@ -77,6 +75,7 @@ type Project = {
   codeNote?: string; // affiché à la place du lien « Code » tant que le code n'est pas public
   paper?: string;
   locked?: boolean; // mission client : pas d'étude de cas
+  soon?: string; // projet en cours, sans étude de cas : remplace « Confidentiel »
   credits?: string;
   sections?: Section[];
   links?: { label: string; href: string }[];
@@ -85,61 +84,16 @@ type Project = {
 
 export const projects: Project[] = typo([
   {
-    slug: 'sgp4',
-    cat: 'Aérospatial · Deep learning',
-    title: 'Corriger le propagateur orbital SGP4',
-    goal: 'Améliorer la précision des prédictions de trajectoires orbitales.',
-    text: 'Apprentissage du résidu d’erreur de SGP4 sur données TLE (ISS, Hubble). Seul l’encodeur Transformer corrige l’erreur de façon stable et physiquement cohérente.',
-    tags: ['TensorFlow', 'Transformer', 'LSTM', 'TLE'],
-    fig: 'Plutôt que de remplacer SGP4, un Transformer apprend son erreur résiduelle sur une fenêtre glissante de positions, puis l’ajoute à la prédiction.',
-    code: 'https://github.com/bilaldls/IMT_DeepL_project',
-    paper: '/assets/reports/sgp4.pdf',
-    credits: 'Travail académique, IMT Mines Alès · B. Delais, L. Igoho Zephir, L. Vasseur, C. Vial · décembre 2025',
-    sections: [
-      { title: 'Le problème', text: 'Le pipeline opérationnel TLE + SGP4 est rapide et robuste, mais ses modèles de forces simplifiés dérivent : pour l’ISS, l’erreur de position atteint plusieurs kilomètres après quelques heures de propagation.' },
-      { title: 'La méthode', text: 'Plutôt que de remplacer SGP4, on apprend une correction du résidu (dx, dy, dz) dans l’espace cartésien, par rapport aux éphémérides haute précision de JPL Horizons. Benchmark MLP, LSTM et encodeur Transformer sur fenêtres temporelles glissantes.' },
-      {
-        title: 'Les résultats',
-        list: [
-          'Erreur 3D de référence de SGP4 : environ 17 km pour l’ISS (médiane environ 4 km), 4,4 km pour Hubble.',
-          'Les MLP sont instables et amplifient parfois l’erreur. Les LSTM n’apportent qu’un gain modeste.',
-          'L’encodeur Transformer est le seul à corriger de façon stable et généralisable, surtout sur la composante along-track.',
-        ],
-      },
-    ],
-    cv: {
-      fr: '**Correction du propagateur orbital SGP4 par deep learning** — apprentissage du résidu d’erreur sur données TLE (ISS, Hubble) ; benchmark MLP / LSTM / Transformer, l’encodeur Transformer corrigeant l’erreur de façon stable et physiquement cohérente.',
-      en: '**Deep-learning correction of the SGP4 orbital propagator** — learning the residual error on TLE data (ISS, Hubble); MLP / LSTM / Transformer benchmark, with the Transformer encoder correcting the error in a stable, physically consistent way.',
-    },
-  },
-  {
-    slug: 'adaptation-de-domaine',
-    cat: 'Recherche · Vision',
-    title: 'Mesurer le domain shift',
-    goal: 'Guider le choix du dataset source en détection d’objets few-shot.',
-    text: '13 jeux d’images comparés via des classifieurs few-shot sur embeddings ResNet-50 et des distances distributionnelles, agrégées en un Domain Shift Index interprétable.',
-    tags: ['ResNet-50', 'Few-shot', 'MK-MMD', 'Detectron2'],
-    fig: 'Les images source et cible passent par ResNet-50. Classifieurs few-shot et distances entre distributions se combinent en un Domain Shift Index.',
-    code: 'https://github.com/cyyyp100/Domain_Shift_Study',
-    paper: '/assets/reports/adaptation-de-domaine.pdf',
-    credits: 'Travail académique, IMT Mines Alès · S. Sun, B. Delais, C. Vial · février 2026',
-    sections: [
-      { title: 'Le problème', text: 'Quand les données d’entraînement diffèrent des données cibles, la détection d’objets sur imagerie aérienne se dégrade. Le projet propose un cadre pour mesurer ce décalage et classer les datasets sources selon leur proximité avec la cible.' },
-      { title: 'La méthode', text: 'Embeddings ResNet-50 en streaming. Pour chaque paire de domaines, des classifieurs légers apprennent à les séparer avec un nombre croissant d’exemples. Le tout est condensé en un Domain Shift Index (DSI) qui agrège courbes few-shot, convergence, stabilité et distances (Wasserstein-1, MK-MMD).' },
-      {
-        title: 'Les résultats',
-        list: [
-          'Les statistiques de fond dominent le shift : DIOR-BG_BLURRY obtient le DSI le plus faible (24,9).',
-          'Les datasets aériens (DOTA, XVIEW, DIOR, CADOT) forment un cluster à faible shift.',
-          'Classements stables entre cibles (r ≈ 0,96) et entre classifieurs.',
-          'Transfert few-shot DOTA vers DIOR (10-shot, Detectron2) : AP 41,97 / AP50 63,98.',
-        ],
-      },
-    ],
-    cv: {
-      fr: '**Mesurer le domain shift en détection d’objets few-shot** — 13 jeux d’images comparés (classifieurs few-shot sur embeddings ResNet-50, distances distributionnelles dont MK-MMD) agrégés en un Domain Shift Index interprétable ; Detectron2.',
-      en: '**Measuring domain shift in few-shot object detection** — 13 image datasets compared (few-shot classifiers on ResNet-50 embeddings, distributional distances including MK-MMD), aggregated into an interpretable Domain Shift Index; Detectron2.',
-    },
+    // Projet en cours, dépôt privé : rien n'est affirmé au-delà de la conception (aucun résultat chiffré).
+    slug: 'ecss-rag',
+    cat: 'Agents IA · RAG',
+    badge: 'En cours',
+    title: 'Un RAG agentique sur les normes spatiales ECSS',
+    goal: 'Retrouver une exigence précise, et ce dont elle dépend, dans des centaines de pages de normes.',
+    text: 'Chaque réponse cite la norme et le numéro de clause. Quand le corpus ne contient pas la réponse, l’agent le dit au lieu d’inventer. Une évaluation reproductible compare un RAG naïf, un RAG hybride et l’agent.',
+    tags: ['Claude API', 'RAG hybride', 'Docling', 'bge-m3'],
+    fig: 'L’agent interroge les normes par une recherche hybride (mots-clés et sens), suit les renvois entre normes, puis répond en citant chaque clause, ou refuse si rien ne répond.',
+    soon: 'Code et démo bientôt en ligne',
   },
   {
     // Règles de rédaction : aucun classement, aucun chiffre de performance ;
@@ -201,6 +155,63 @@ export const projects: Project[] = typo([
         '**NoduLoCC 2026, challenge international d’IA médicale** (équipe de 3) — détection et localisation de nodules pulmonaires sur radiographies : encodeur RAD-DINO gelé + deux têtes légères (CLS, heatmap gaussienne), avec 113 images annotées en points sur 63\u00a0179.',
       en:
         '**NoduLoCC 2026, international medical-AI challenge** (team of 3) — lung nodule detection and localization on chest X-rays: frozen RAD-DINO encoder + two lightweight heads (CLS, Gaussian heatmap), with 113 point-annotated images out of 63,179.',
+    },
+  },
+  {
+    slug: 'adaptation-de-domaine',
+    cat: 'Recherche · Vision',
+    title: 'Mesurer le domain shift',
+    goal: 'Guider le choix du dataset source en détection d’objets few-shot.',
+    text: '13 jeux d’images comparés via des classifieurs few-shot sur embeddings ResNet-50 et des distances distributionnelles, agrégées en un Domain Shift Index interprétable.',
+    tags: ['ResNet-50', 'Few-shot', 'MK-MMD', 'Detectron2'],
+    fig: 'Les images source et cible passent par ResNet-50. Classifieurs few-shot et distances entre distributions se combinent en un Domain Shift Index.',
+    code: 'https://github.com/cyyyp100/Domain_Shift_Study',
+    paper: '/assets/reports/adaptation-de-domaine.pdf',
+    credits: 'Travail académique, IMT Mines Alès · S. Sun, B. Delais, C. Vial · février 2026',
+    sections: [
+      { title: 'Le problème', text: 'Quand les données d’entraînement diffèrent des données cibles, la détection d’objets sur imagerie aérienne se dégrade. Le projet propose un cadre pour mesurer ce décalage et classer les datasets sources selon leur proximité avec la cible.' },
+      { title: 'La méthode', text: 'Embeddings ResNet-50 en streaming. Pour chaque paire de domaines, des classifieurs légers apprennent à les séparer avec un nombre croissant d’exemples. Le tout est condensé en un Domain Shift Index (DSI) qui agrège courbes few-shot, convergence, stabilité et distances (Wasserstein-1, MK-MMD).' },
+      {
+        title: 'Les résultats',
+        list: [
+          'Les statistiques de fond dominent le shift : DIOR-BG_BLURRY obtient le DSI le plus faible (24,9).',
+          'Les datasets aériens (DOTA, XVIEW, DIOR, CADOT) forment un cluster à faible shift.',
+          'Classements stables entre cibles (r ≈ 0,96) et entre classifieurs.',
+          'Transfert few-shot DOTA vers DIOR (10-shot, Detectron2) : AP 41,97 / AP50 63,98.',
+        ],
+      },
+    ],
+    cv: {
+      fr: '**Mesurer le domain shift en détection d’objets few-shot** — 13 jeux d’images comparés (classifieurs few-shot sur embeddings ResNet-50, distances distributionnelles dont MK-MMD) agrégés en un Domain Shift Index interprétable ; Detectron2.',
+      en: '**Measuring domain shift in few-shot object detection** — 13 image datasets compared (few-shot classifiers on ResNet-50 embeddings, distributional distances including MK-MMD), aggregated into an interpretable Domain Shift Index; Detectron2.',
+    },
+  },
+  {
+    slug: 'sgp4',
+    cat: 'Aérospatial · Deep learning',
+    title: 'Corriger le propagateur orbital SGP4',
+    goal: 'Améliorer la précision des prédictions de trajectoires orbitales.',
+    text: 'Apprentissage du résidu d’erreur de SGP4 sur données TLE (ISS, Hubble). Seul l’encodeur Transformer corrige l’erreur de façon stable et physiquement cohérente.',
+    tags: ['TensorFlow', 'Transformer', 'LSTM', 'TLE'],
+    fig: 'Plutôt que de remplacer SGP4, un Transformer apprend son erreur résiduelle sur une fenêtre glissante de positions, puis l’ajoute à la prédiction.',
+    code: 'https://github.com/bilaldls/IMT_DeepL_project',
+    paper: '/assets/reports/sgp4.pdf',
+    credits: 'Travail académique, IMT Mines Alès · B. Delais, L. Igoho Zephir, L. Vasseur, C. Vial · décembre 2025',
+    sections: [
+      { title: 'Le problème', text: 'Le pipeline opérationnel TLE + SGP4 est rapide et robuste, mais ses modèles de forces simplifiés dérivent : pour l’ISS, l’erreur de position atteint plusieurs kilomètres après quelques heures de propagation.' },
+      { title: 'La méthode', text: 'Plutôt que de remplacer SGP4, on apprend une correction du résidu (dx, dy, dz) dans l’espace cartésien, par rapport aux éphémérides haute précision de JPL Horizons. Benchmark MLP, LSTM et encodeur Transformer sur fenêtres temporelles glissantes.' },
+      {
+        title: 'Les résultats',
+        list: [
+          'Erreur 3D de référence de SGP4 : environ 17 km pour l’ISS (médiane environ 4 km), 4,4 km pour Hubble.',
+          'Les MLP sont instables et amplifient parfois l’erreur. Les LSTM n’apportent qu’un gain modeste.',
+          'L’encodeur Transformer est le seul à corriger de façon stable et généralisable, surtout sur la composante along-track.',
+        ],
+      },
+    ],
+    cv: {
+      fr: '**Correction du propagateur orbital SGP4 par deep learning** — apprentissage du résidu d’erreur sur données TLE (ISS, Hubble) ; benchmark MLP / LSTM / Transformer, l’encodeur Transformer corrigeant l’erreur de façon stable et physiquement cohérente.',
+      en: '**Deep-learning correction of the SGP4 orbital propagator** — learning the residual error on TLE data (ISS, Hubble); MLP / LSTM / Transformer benchmark, with the Transformer encoder correcting the error in a stable, physically consistent way.',
     },
   },
   {
@@ -346,7 +357,7 @@ export const interests: L[] = [
 
 export const about = typo({
   paragraphs: [
-    'Je vise l’orbite. En attendant, je veux construire l’IA qui aidera les engins spatiaux à s’opérer eux-mêmes, et je m’entraîne comme pour une mission : premier marathon bouclé à Bordeaux en novembre 2026, musculation quatre fois par semaine.',
+    'Je m’entraîne avec la même régularité que je travaille : premier marathon bouclé à Bordeaux en novembre 2026, musculation quatre fois par semaine. Et je garde un cap de long terme : l’espace.',
     'Le reste du temps : le basketball, la guitare, la Formule 1, et des vidéos pour les étudiants ingénieurs qui visent haut.',
   ],
 });

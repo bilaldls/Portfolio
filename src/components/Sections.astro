@@ -5,24 +5,17 @@ import Anomaly from './diagrams/Anomaly.astro';
 import Method from './diagrams/Method.astro';
 import Loop from './diagrams/Loop.astro';
 import Nodule from './diagrams/Nodule.astro';
-import { site, orgs, pillars, metrics, projects, timeline, about, interests, work } from '../data';
+import Rag from './diagrams/Rag.astro';
+import { site, pillars, metrics, projects, timeline, about, interests, work } from '../data';
 
 // Le schéma de chaque projet, affiché au survol de sa carte.
 // Le numéro de figure n'est pas écrit en dur : il suit l'ordre d'affichage des projets.
-const diagrams: Record<string, any> = { sgp4: SGP4, 'adaptation-de-domaine': Shift, nodulocc: Nodule, ariane: Anomaly };
+const diagrams: Record<string, any> = { 'ecss-rag': Rag, sgp4: SGP4, 'adaptation-de-domaine': Shift, nodulocc: Nodule, ariane: Anomaly };
 
 // Sur le site, pas de tiret long : « — » devient « · » et « – » devient « à » (les CV gardent les leurs)
 const plain = (s: string) => s.replaceAll(' — ', ' · ').replaceAll(' – ', ' à ');
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 ---
-  <!-- ORGS -->
-  <section class="orgs" aria-label="Organisations">
-    <div class="wrap orgs-row">
-      <span class="mono orgs-lab">Parcours forgé chez</span>
-      {orgs.map((o) => <span class="org" data-reveal>{o}</span>)}
-    </div>
-  </section>
-
   <!-- PILIERS -->
   <section class="section" id="expertise" aria-labelledby="exp-title">
     <div class="wrap">
@@ -91,6 +84,8 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
                     {p.paper && <a href={p.paper} target="_blank" rel="noopener">Papier ↗</a>}
                     <span class="proj-read">Étude de cas <span aria-hidden="true">→</span></span>
                   </span>
+                ) : p.soon ? (
+                  <span class="proj-links mono"><span class="proj-soon">{p.soon}</span></span>
                 ) : (
                   <span class="proj-more mono">Confidentiel</span>
                 )}
@@ -108,7 +103,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
                 <figcaption>
                   <p class="mono proj-fig-num">Figure {i + 1} · {p.title}</p>
                   <p class="proj-fig-text">{p.fig}</p>
-                  {p.sections ? <a class="proj-fig-link" href={`/projets/${p.slug}`}>Lire l’étude <span aria-hidden="true">→</span></a> : <span class="mono proj-fig-num">Étude de cas confidentielle</span>}
+                  {p.sections ? <a class="proj-fig-link" href={`/projets/${p.slug}`}>Lire l’étude <span aria-hidden="true">→</span></a> : <span class="mono proj-fig-num">{p.soon ?? 'Étude de cas confidentielle'}</span>}
                 </figcaption>
               </figure>
             );

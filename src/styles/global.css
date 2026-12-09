@@ -6,11 +6,11 @@
   --wrap: min(1160px, 100% - 48px);
 }
 
-/* ───────── Thème (sobre, fond blanc, Google Sans) ───────── */
+/* ───────── Thème (sobre, fond blanc, Instrument Sans) ───────── */
 :root {
-  --f-display: 'Google Sans Variable', system-ui, sans-serif;
-  --f-body: 'Google Sans Variable', system-ui, sans-serif;
-  --f-mono: 'Google Sans Variable', system-ui, sans-serif;
+  --f-display: 'Instrument Sans Variable', system-ui, sans-serif;
+  --f-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --f-mono: 'Instrument Sans Variable', system-ui, sans-serif;
   --navy-900: #17181a; --navy-800: #202124; --navy-700: #2d2f33; --navy-500: #5f6368;
   --sky: #c4c7c5; --canvas: #ffffff; --panel: #ffffff; --tint: #f6f8fa;
   --ink: #202124; --ink-2: #5f6368; --line: #dadce0;
@@ -72,7 +72,7 @@ main:focus { outline: none; }
 @media (max-width: 900px) { .sky { opacity: .7; } .sky-label, .cst-line, .cst-halo, .cst-star { display: none; } }
 .hero-grid { position: relative; }
 .eyebrow { color: var(--sky); margin-bottom: 22px; }
-.section .eyebrow, .orgs .eyebrow { color: var(--navy-500); }
+.section .eyebrow { color: var(--navy-500); }
 .hero-title { font-size: clamp(42px, 6.2vw, 82px); line-height: 1.02; max-width: 13ch; margin-bottom: 24px; }
 .hero-title .line { padding-bottom: .08em; margin-bottom: -.08em; }
 .accent-dot { color: var(--sky); }
@@ -89,10 +89,6 @@ main:focus { outline: none; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 
 /* ───────── Orgs ───────── */
-.orgs { border-bottom: 1px solid var(--line); background: var(--panel); }
-.orgs-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 34px; padding: 26px 0; }
-.orgs-lab { color: var(--ink-2); font-size: 11px; }
-.org { font-family: var(--f-display); font-size: 19px; color: var(--ink-2); }
 
 /* ───────── Sections ───────── */
 .section { padding: clamp(80px, 11vw, 140px) 0; }

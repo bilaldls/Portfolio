@@ -5,12 +5,12 @@ const { uid } = Astro.props;
 const A = `url(#${uid}-a)`;
 ---
 <svg class="dg" viewBox="0 0 440 300" role="img" aria-labelledby={`${uid}-t`}>
-  <title id={`${uid}-t`}>Schéma : trois sources de données (bancs d’essai, données métier, orbites) alimentent un modèle, validé puis mis en production, avec un retour terrain qui revient vers le modèle.</title>
+  <title id={`${uid}-t`}>Schéma : trois sources de données (bancs d’essai, données métier, projets de recherche) alimentent un modèle, validé puis mis en production, avec un retour terrain qui revient vers le modèle.</title>
   <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
   <g class="dg-note">
     <text class="c" x="70" y="16">capteurs</text>
     <text class="c" x="220" y="16">documents, CRM</text>
-    <text class="c" x="370" y="16">TLE</text>
+    <text class="c" x="370" y="16">images, signaux</text>
     <text x="305" y="133">deep learning, LLM</text>
     <text x="305" y="203">peu d’exemples réels</text>
     <text x="305" y="273">utilisé au quotidien</text>
@@ -19,7 +19,7 @@ const A = `url(#${uid}-a)`;
   <g class="dg-box">
     <rect x="10" y="26" width="120" height="26" rx="13" /><text x="70" y="43">banc d’essai</text>
     <rect x="160" y="26" width="120" height="26" rx="13" /><text x="220" y="43">données métier</text>
-    <rect x="310" y="26" width="120" height="26" rx="13" /><text x="370" y="43">orbite</text>
+    <rect x="310" y="26" width="120" height="26" rx="13" /><text x="370" y="43">recherche</text>
     <rect x="155" y="116" width="130" height="26" rx="13" /><text x="220" y="133">modèle</text>
     <rect x="155" y="186" width="130" height="26" rx="13" /><text x="220" y="203">validation</text>
     <rect x="155" y="256" width="130" height="26" rx="13" /><text x="220" y="273">production</text>
