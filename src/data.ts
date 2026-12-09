@@ -36,8 +36,8 @@ export const site = typo({
   github: 'https://github.com/bilaldls',
   cv: '/assets/CV_Bilal_Delais.pdf',
   cvEn: '/assets/CV_Bilal_Delais_EN.pdf',
-  heroTitle: 'Salut, moi c’est Bilal, ingénieur IA et apprenti sportif.',
-  heroSub: 'Je construis des modèles et des agents IA. À côté, je prends soin de mon corps et je pousse mes limites physiques.',
+  heroTitle: 'J’entraîne des modèles. Et moi avec.',
+  heroSub: 'Bilal, ingénieur IA. Je construis des agents et des modèles IA, et je m’entraîne avec la même régularité.',
   updated: 'décembre 2026',
 });
 
