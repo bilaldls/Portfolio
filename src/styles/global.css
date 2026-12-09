@@ -268,16 +268,23 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; }
 /* À propos : schéma à la place de la photo */
 .about-fig { margin: 0; }
 
-/* Schémas (style figure de publication) */
-.dg { width: 100%; height: auto; display: block; overflow: visible; }
-.dg-box rect { fill: #fff; stroke: #5f6368; stroke-width: 1; }
+/* Schémas (style figure Google Research) : fond gris très clair, pastilles blanches, flèches grises,
+   la couleur (bleus et verts seulement) réservée aux données et aux canaux ; le gris sert de référence. */
+.dg { width: 100%; height: auto; display: block; overflow: visible; box-sizing: border-box; padding: 22px 18px; background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 16px; }
+.dg-box rect { fill: #fff; stroke: #dadce0; stroke-width: 1; }
 .dg-box text { font: 500 12px var(--f-body); fill: #202124; text-anchor: middle; }
-.dg-cells rect { stroke: #5f6368; stroke-width: .8; }
-.dg-line path { fill: none; stroke: #5f6368; stroke-width: 1; }
-.dg-note text { font: italic 400 11px var(--f-body); fill: #5f6368; }
+.dg-box rect.dg-key { fill: #e8f0fe; stroke: #4285f4; }
+.dg-box rect.dg-key-g { fill: #e6f4ea; stroke: #34a853; }
+.dg-cells rect { stroke: #fff; stroke-width: 1.5; }
+.dg-line path { fill: none; stroke: #9aa0a6; stroke-width: 1.2; }
+.dg marker path { stroke: #9aa0a6; }
+.dg .k-b { stroke: #4285f4; stroke-width: 1.6; }
+.dg .k-g { stroke: #34a853; stroke-width: 1.6; }
+.dg .k-lb { stroke: #8ab4f8; stroke-width: 1.6; }
+.dg-note text { font: 400 11px var(--f-body); fill: #5f6368; }
 .dg-note .c, .dg-center { text-anchor: middle; }
-.dg-center { font: italic 400 13px var(--f-body); fill: #202124; }
-.dg-sig { fill: none; stroke-width: 1.1; }
+.dg-center { font: 500 13px var(--f-body); fill: #202124; }
+.dg-sig { fill: none; stroke-width: 1.5; }
 
 /* Travailler avec moi : deux colonnes, un seul lien */
 .work { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -288,3 +295,4 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; }
 .proj-badge { align-self: flex-start; margin: -6px 0 16px; }
 .proj-soon, .case-note { color: var(--ink-2); }
 .case-note { align-self: center; margin-right: 8px; }
+

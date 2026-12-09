@@ -17,17 +17,18 @@ const A = `url(#${uid}-a)`;
     <text x="8" y="203">retour terrain</text>
   </g>
   <g class="dg-box">
-    <rect x="10" y="26" width="120" height="26" rx="13" /><text x="70" y="43">banc d’essai</text>
-    <rect x="160" y="26" width="120" height="26" rx="13" /><text x="220" y="43">données métier</text>
-    <rect x="310" y="26" width="120" height="26" rx="13" /><text x="370" y="43">recherche</text>
-    <rect x="155" y="116" width="130" height="26" rx="13" /><text x="220" y="133">modèle</text>
+    <rect x="10" y="26" width="120" height="26" rx="13" /><text x="76" y="43">banc d’essai</text>
+    <rect x="150" y="26" width="140" height="26" rx="13" /><text x="228" y="43">données métier</text>
+    <rect x="310" y="26" width="120" height="26" rx="13" /><text x="376" y="43">recherche</text>
+    <rect class="dg-key" x="155" y="116" width="130" height="26" rx="13" /><text x="220" y="133">modèle</text>
     <rect x="155" y="186" width="130" height="26" rx="13" /><text x="220" y="203">validation</text>
     <rect x="155" y="256" width="130" height="26" rx="13" /><text x="220" y="273">production</text>
   </g>
+  <circle class="dg-dot" cx="24" cy="39" r="4" fill="#34a853" /><circle class="dg-dot" cx="164" cy="39" r="4" fill="#4285f4" /><circle class="dg-dot" cx="324" cy="39" r="4" fill="#8ab4f8" />
   <g class="dg-line">
-    <path d="M70 52C70 92 220 80 220 113" marker-end={A} />
-    <path d="M220 52V113" marker-end={A} />
-    <path d="M370 52C370 92 220 80 220 113" marker-end={A} />
+    <path class="k-g" d="M70 52C70 92 220 80 220 113" marker-end={A} />
+    <path class="k-b" d="M220 52V113" marker-end={A} />
+    <path class="k-lb" d="M370 52C370 92 220 80 220 113" marker-end={A} />
     <path d="M220 142V183" marker-end={A} />
     <path d="M220 212V253" marker-end={A} />
     <path d="M155 269H100V129H152" marker-end={A} stroke-dasharray="3 3" />

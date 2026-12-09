@@ -11,30 +11,32 @@ const docs = [0, 1, 2, 3, 4];
   {docs.map((i) => (
     <g>
       <rect x={300 + i * 6} y={96 + i * 6} width="70" height="88" rx="4" fill="#fff" stroke="#dadce0" />
-      {i === 4 && [0, 1, 2, 3, 4, 5].map((l) => <rect x={334} y={122 + l * 11} width={l % 2 ? 36 : 44} height="3" rx="1.5" fill={l === 2 ? '#1a73e8' : '#dadce0'} />)}
+      {i === 4 && [0, 1, 2, 3, 4, 5].map((l) => <rect x={334} y={122 + l * 11} width={l % 2 ? 36 : 44} height="3" rx="1.5" fill={l === 2 ? '#4285f4' : l === 4 ? '#8ab4f8' : '#dadce0'} />)}
     </g>
   ))}
   <g class="dg-note">
     <text x="20" y="50">question d’ingénieur</text>
     <text x="300" y="84">5 normes ECSS, par clause</text>
-    <text x="20" y="166">mots-clés + sens</text>
-    <text x="20" y="180">fusion RRF</text>
+    <text x="32" y="158">mots-clés</text>
+    <text x="32" y="174">sens</text>
+    <text x="20" y="192">fusion RRF</text>
     <text x="40" y="306">norme + n° de clause</text>
     <text x="270" y="306">si rien ne répond</text>
   </g>
   <g class="dg-box">
     <rect x="120" y="16" width="200" height="26" rx="13" /><text x="220" y="33">« Quelle exigence pour… ? »</text>
-    <rect x="155" y="86" width="130" height="26" rx="13" /><text x="220" y="103">agent</text>
+    <rect class="dg-key" x="155" y="86" width="130" height="26" rx="13" /><text x="220" y="103">agent</text>
     <rect x="155" y="156" width="130" height="26" rx="13" /><text x="220" y="173">recherche hybride</text>
-    <rect x="30" y="256" width="160" height="26" rx="13" /><text x="110" y="273">réponse citée</text>
-    <rect x="250" y="256" width="160" height="26" rx="13" /><text x="330" y="273">refus explicite</text>
+    <rect x="30" y="256" width="160" height="26" rx="13" /><text x="116" y="273">réponse citée</text>
+    <rect x="250" y="256" width="160" height="26" rx="13" /><text x="336" y="273">refus explicite</text>
   </g>
+  <circle class="dg-dot" cx="24" cy="154" r="4" fill="#8ab4f8" /><circle class="dg-dot" cx="24" cy="170" r="4" fill="#4285f4" /><circle class="dg-dot" cx="50" cy="269" r="4" fill="#34a853" /><circle class="dg-dot" cx="270" cy="269" r="4" fill="#9aa0a6" />
   <g class="dg-line">
     <path d="M220 42V83" marker-end={A} />
     <path d="M205 112V153" marker-end={A} />
     <path d="M235 153V115" marker-end={A} />
     <path d="M285 169H297" marker-end={A} />
-    <path d="M190 182C190 222 110 214 110 253" marker-end={A} />
+    <path class="k-g" d="M190 182C190 222 110 214 110 253" marker-end={A} />
     <path d="M250 182C250 222 330 214 330 253" marker-end={A} stroke-dasharray="3 3" />
   </g>
 </svg>
