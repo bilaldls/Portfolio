@@ -44,8 +44,8 @@ export const site = typo({
 // ───────── Site : piliers, chiffres ─────────
 
 export const pillars = typo([
-  { code: 'P-01', title: 'Deep learning industriel', text: 'Détection d’anomalies sur des séries temporelles de bancs d’essai moteurs-fusées, avec très peu d’exemples d’anomalies réelles.', tags: ['PyTorch', 'TranAD', 'LSTM-AE', 'SHAP'] },
-  { code: 'P-02', title: 'Agents IA en production', text: 'Assistants LLM et agents branchés sur les vraies données d’une équipe, déployés et utilisés au quotidien.', tags: ['Claude API', 'RAG', 'Tool use', 'Ollama'] },
+  { code: 'P-01', title: 'Agents IA en production', text: 'Assistants LLM et agents branchés sur les vraies données d’une équipe, déployés et utilisés au quotidien.', tags: ['Claude API', 'RAG', 'Tool use', 'Ollama'] },
+  { code: 'P-02', title: 'Deep learning industriel', text: 'Détection d’anomalies sur des séries temporelles de bancs d’essai moteurs-fusées, avec très peu d’exemples d’anomalies réelles.', tags: ['PyTorch', 'TranAD', 'LSTM-AE', 'SHAP'] },
   { code: 'P-03', title: 'Recherche appliquée', text: 'Vision, imagerie médicale, mécanique orbitale : des sujets différents, la même méthode, du protocole d’évaluation au code publié.', tags: ['Transformer', 'Few-shot', 'ViT'] },
 ]);
 
@@ -357,13 +357,13 @@ export const interests: L[] = [
 
 export const about = typo({
   paragraphs: [
-    'Je m’entraîne avec la même régularité que je travaille : premier marathon bouclé à Bordeaux en novembre 2026, musculation quatre fois par semaine. Et je garde un cap de long terme : l’espace.',
-    'Le reste du temps : le basketball, la guitare, la Formule 1, et des vidéos pour les étudiants ingénieurs qui visent haut.',
+    'Je m’entraîne avec la même régularité que je travaille : premier marathon bouclé à Bordeaux en novembre 2026, musculation quatre fois par semaine.',
+    'Le reste du temps : le basketball, la guitare et la Formule 1.',
   ],
 });
 
 export const work = typo([
-  { code: 'CDI', title: 'En poste', text: 'Ouvert aux CDI en IA appliquée : agents, deep learning, industrie, spatial. Bordeaux de préférence, remote, mobilité.' },
+  { code: 'CDI', title: 'En poste', text: 'Ouvert aux CDI en IA appliquée, quel que soit le secteur : agents IA, LLM, deep learning. Bordeaux de préférence, Paris, Toulouse, Suisse, à l’international ou en remote.' },
   { code: 'Freelance', title: 'En mission', text: 'Agents IA et assistants LLM sur mesure, branchés sur les données d’une équipe, en local si besoin (données sensibles). Exemple : Ochralab.' },
 ]);
 
@@ -373,6 +373,7 @@ const cvOf = (slug: string) => projects.find((p) => p.slug === slug)!.cv!;
 
 export const cv = typo({
   headline: { fr: 'Ingénieur IA — Machine Learning & IA générative', en: 'AI Engineer — Machine Learning & Generative AI' },
+  // Mobilité : le bloc « En poste » du site (work) dit la même chose, à modifier ensemble.
   mobility: { fr: 'Bordeaux (préférence) · Paris · Toulouse · Suisse · international · remote', en: 'Bordeaux (preferred) · Paris · Toulouse · Switzerland · international · remote' },
   status: { fr: 'En mission freelance, ouvert aux opportunités CDI et missions', en: 'Currently freelancing, open to permanent roles and contract work' },
   profile: {
