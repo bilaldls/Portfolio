@@ -184,10 +184,10 @@ main:focus { outline: none; }
 }
 
 /* ───────── About ───────── */
-.about { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: center; }
+.about { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 64px; align-items: center; }
 .about-photo img { border-radius: var(--radius); aspect-ratio: 4/5; object-fit: cover; width: 100%; }
 .about p { color: var(--ink-2); max-width: 58ch; }
-@media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 300px; } }
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 300px; } .about-fig { max-width: 520px; } }
 
 /* ───────── Contact (sobre) ───────── */
 .contact { padding: clamp(70px, 9vw, 110px) 0; border-top: 1px solid var(--line); }
@@ -240,9 +240,11 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; }
 .hero--r .accent-dot { color: inherit; }
 
 /* Section 1 : schéma à côté du titre */
-.sec-head--fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: center; }
+.sec-head--fig { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+/* Schéma de la section 1 : grand et posé sur le fond blanc, sans carte grise */
+.sec-fig .dg, .about-fig .dg { background: none; border: 0; padding: 0; }
 .sec-fig { margin: 0; }
-@media (max-width: 900px) { .sec-head--fig { grid-template-columns: 1fr; gap: 36px; } .sec-fig { max-width: 420px; } }
+@media (max-width: 900px) { .sec-head--fig { grid-template-columns: 1fr; gap: 36px; } .sec-fig { max-width: 560px; } }
 
 /* Projets : cartes à gauche, figure collante à droite qui suit le survol */
 .proj-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: start; }

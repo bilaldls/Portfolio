@@ -18,12 +18,11 @@ const arcs = nodes.map((n) => { const a = p(n.deg + 24), b = p(n.deg + 66); retu
   <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
   <g class="dg-line">{arcs.map((d, i) => <path d={d} marker-end={A} style={`stroke: ${nodes[i].c}; stroke-width: 1.6`} />)}</g>
   <g class="dg-box">
-    {nodes.map((n) => { const [x, y] = p(n.deg); return <><rect x={x - 60} y={y - 13} width="120" height="26" rx="13" /><circle class="dg-dot" cx={x - 46} cy={y} r="4" fill={n.c} /><text x={x + 6} y={y + 4}>{n.label}</text></>; })}
+    {nodes.map((n) => { const [x, y] = p(n.deg); return <><rect x={x - 56} y={y - 13} width="112" height="26" rx="13" /><circle class="dg-dot" cx={x - 43} cy={y} r="4" fill={n.c} /><text x={x + 6} y={y + 4}>{n.label}</text></>; })}
   </g>
   <text class="dg-center" x="220" y="160">on mesure,</text>
   <text class="dg-center" x="220" y="178">on corrige.</text>
   <g class="dg-note">
-    <text x="290" y="64">viser l’orbite</text>
     <text class="c" x="325" y="199">course, récupération</text>
     <text class="c" x="220" y="309">musculation 4× / semaine</text>
     <text class="c" x="115" y="199">marathon : 4h21</text>

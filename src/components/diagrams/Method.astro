@@ -5,11 +5,11 @@ const { uid } = Astro.props;
 const A = `url(#${uid}-a)`;
 ---
 <svg class="dg" viewBox="0 0 440 300" role="img" aria-labelledby={`${uid}-t`}>
-  <title id={`${uid}-t`}>Schéma : trois sources de données (bancs d’essai, données métier, projets de recherche) alimentent un modèle, validé puis mis en production, avec un retour terrain qui revient vers le modèle.</title>
+  <title id={`${uid}-t`}>Schéma : trois sources de données (données métier, bancs d’essai, projets de recherche) alimentent un modèle, validé puis mis en production, avec un retour terrain qui revient vers le modèle.</title>
   <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
   <g class="dg-note">
-    <text class="c" x="70" y="16">capteurs</text>
-    <text class="c" x="220" y="16">documents, CRM</text>
+    <text class="c" x="70" y="16">documents, CRM</text>
+    <text class="c" x="220" y="16">capteurs</text>
     <text class="c" x="370" y="16">images, signaux</text>
     <text x="305" y="133">deep learning, LLM</text>
     <text x="305" y="203">peu d’exemples réels</text>
@@ -17,17 +17,17 @@ const A = `url(#${uid}-a)`;
     <text x="8" y="203">retour terrain</text>
   </g>
   <g class="dg-box">
-    <rect x="10" y="26" width="120" height="26" rx="13" /><text x="76" y="43">banc d’essai</text>
-    <rect x="150" y="26" width="140" height="26" rx="13" /><text x="228" y="43">données métier</text>
+    <rect x="0" y="26" width="140" height="26" rx="13" /><text x="78" y="43">données métier</text>
+    <rect x="160" y="26" width="120" height="26" rx="13" /><text x="226" y="43">banc d’essai</text>
     <rect x="310" y="26" width="120" height="26" rx="13" /><text x="376" y="43">recherche</text>
     <rect class="dg-key" x="155" y="116" width="130" height="26" rx="13" /><text x="220" y="133">modèle</text>
     <rect x="155" y="186" width="130" height="26" rx="13" /><text x="220" y="203">validation</text>
     <rect x="155" y="256" width="130" height="26" rx="13" /><text x="220" y="273">production</text>
   </g>
-  <circle class="dg-dot" cx="24" cy="39" r="4" fill="#34a853" /><circle class="dg-dot" cx="164" cy="39" r="4" fill="#4285f4" /><circle class="dg-dot" cx="324" cy="39" r="4" fill="#8ab4f8" />
+  <circle class="dg-dot" cx="14" cy="39" r="4" fill="#4285f4" /><circle class="dg-dot" cx="174" cy="39" r="4" fill="#34a853" /><circle class="dg-dot" cx="324" cy="39" r="4" fill="#8ab4f8" />
   <g class="dg-line">
-    <path class="k-g" d="M70 52C70 92 220 80 220 113" marker-end={A} />
-    <path class="k-b" d="M220 52V113" marker-end={A} />
+    <path class="k-b" d="M70 52C70 92 220 80 220 113" marker-end={A} />
+    <path class="k-g" d="M220 52V113" marker-end={A} />
     <path class="k-lb" d="M370 52C370 92 220 80 220 113" marker-end={A} />
     <path d="M220 142V183" marker-end={A} />
     <path d="M220 212V253" marker-end={A} />
