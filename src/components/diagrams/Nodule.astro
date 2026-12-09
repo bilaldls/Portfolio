@@ -1,0 +1,46 @@
+---
+// Schéma : NoduLoCC 2026, classification et localisation de nodules sur radiographie thoracique
+interface Props { uid: string }
+const { uid } = Astro.props;
+const A = `url(#${uid}-a)`;
+// Carte de chaleur 6 × 4, maximum autour de la cellule (4, 1)
+const cells = Array.from({ length: 24 }, (_, i) => {
+  const cx = i % 6, cy = Math.floor(i / 6);
+  const v = Math.exp(-((cx - 4) ** 2 + (cy - 1) ** 2) / 1.6);
+  return { x: 288 + cx * 14, y: 240 + cy * 14, v };
+});
+const shade = (v: number) => (v > 0.75 ? '#1a73e8' : v > 0.4 ? '#669df6' : v > 0.15 ? '#aecbfa' : v > 0.04 ? '#d2e3fc' : '#f1f3f4');
+---
+<svg class="dg" viewBox="0 0 440 352" role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>Schéma : une radiographie thoracique passe dans l’encodeur RAD-DINO, gelé ; le token CLS alimente une tête de classification (nodule oui ou non), les patchs alimentent une tête de localisation qui produit une carte de chaleur dont le maximum donne le centre du nodule.</title>
+  <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
+  <rect x="170" y="6" width="100" height="78" rx="6" fill="#3c4043" />
+  <path d="M214 18C196 18 184 40 184 64c0 9 6 13 16 12 9-1 15-6 15-16Z" fill="#9aa0a6" opacity=".55" />
+  <path d="M226 18c18 0 30 22 30 46 0 9-6 13-16 12-9-1-15-6-15-16Z" fill="#9aa0a6" opacity=".55" />
+  <circle cx="243" cy="38" r="4" fill="#e8eaed" />
+  <circle cx="243" cy="38" r="8" fill="none" stroke="#669df6" stroke-width="1.2" />
+  <g class="dg-note">
+    <text x="20" y="50">radiographie thoracique</text>
+    <text x="300" y="133">encodeur gelé</text>
+    <text x="60" y="166">token CLS</text>
+    <text x="350" y="166">patchs</text>
+    <text x="380" y="270">carte de</text>
+    <text x="380" y="283">chaleur</text>
+  </g>
+  <g class="dg-box">
+    <rect x="155" y="116" width="130" height="26" rx="13" /><text x="220" y="133">RAD-DINO</text>
+    <rect x="30" y="186" width="160" height="26" rx="13" /><text x="110" y="203">tête classification</text>
+    <rect x="250" y="186" width="160" height="26" rx="13" /><text x="330" y="203">tête localisation</text>
+    <rect x="40" y="246" width="140" height="26" rx="13" /><text x="110" y="263">nodule : oui / non</text>
+    <rect x="270" y="322" width="120" height="26" rx="13" /><text x="330" y="339">centre (x, y)</text>
+  </g>
+  {cells.map((c) => <rect x={c.x} y={c.y} width="14" height="14" fill={shade(c.v)} stroke="#fff" stroke-width="1" />)}
+  <g class="dg-line">
+    <path d="M220 84V113" marker-end={A} />
+    <path d="M190 142C190 165 110 160 110 183" marker-end={A} />
+    <path d="M250 142C250 165 330 160 330 183" marker-end={A} />
+    <path d="M110 212V243" marker-end={A} />
+    <path d="M330 212V237" marker-end={A} />
+    <path d="M330 296V319" marker-end={A} />
+  </g>
+</svg>

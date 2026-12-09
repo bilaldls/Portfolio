@@ -1,0 +1,43 @@
+---
+// Schéma : correction de SGP4 par un Transformer
+interface Props { uid: string }
+const { uid } = Astro.props;
+---
+<svg class="dg" viewBox="0 0 430 350" role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>Schéma : les données TLE passent par SGP4, une fenêtre glissante alimente un Transformer qui apprend le résidu, ajouté à la position SGP4 pour obtenir la position corrigée.</title>
+  <defs>
+    <marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker>
+  </defs>
+  <g class="dg-note">
+    <text x="0" y="57">données orbitales (TLE)</text>
+    <text x="0" y="111">propagation analytique</text>
+    <text x="0" y="168">fenêtre glissante</text>
+    <text x="0" y="228">correction apprise</text>
+    <text x="0" y="262">résidu (dx, dy, dz)</text>
+    <text x="353" y="186">position</text>
+    <text x="353" y="199">SGP4</text>
+  </g>
+  <g class="dg-box">
+    <rect x="155" y="40" width="96" height="26" rx="13" /><text x="203" y="57">TLE</text>
+    <rect x="155" y="94" width="96" height="26" rx="13" /><text x="203" y="111">SGP4</text>
+    <rect x="145" y="210" width="116" height="26" rx="13" /><text x="203" y="227">Transformer</text>
+    <rect x="128" y="306" width="150" height="26" rx="13" /><text x="203" y="323">position corrigée</text>
+  </g>
+  <g class="dg-cells">
+    <rect x="146" y="152" width="20" height="20" fill="#d2e3fc" />
+    <rect x="169" y="152" width="20" height="20" fill="#aecbfa" />
+    <rect x="192" y="152" width="20" height="20" fill="#669df6" />
+    <rect x="215" y="152" width="20" height="20" fill="#aecbfa" />
+    <rect x="238" y="152" width="20" height="20" fill="#e8f0fe" />
+  </g>
+  <g class="dg-line">
+    <path d="M203 66V91" marker-end={`url(#${uid}-a)`} />
+    <path d="M203 120V149" marker-end={`url(#${uid}-a)`} />
+    <path d="M203 172V207" marker-end={`url(#${uid}-a)`} />
+    <path d="M203 236V262" marker-end={`url(#${uid}-a)`} />
+    <path d="M251 107H345V276H216" marker-end={`url(#${uid}-a)`} />
+    <path d="M203 286V303" marker-end={`url(#${uid}-a)`} />
+  </g>
+  <circle cx="203" cy="276" r="11" fill="#fff" stroke="#5f6368" />
+  <path d="M197 276h12M203 270v12" stroke="#202124" stroke-width="1.3" />
+</svg>

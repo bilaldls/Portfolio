@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "cv": "node scripts/cv.mjs"
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "@fontsource-variable/google-sans": "5.3.4",
+    "astro": "7.4.14",
+    "gsap": "3.15.1",
+    "lenis": "1.3.30"
   }
 }

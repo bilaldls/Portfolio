@@ -2,34 +2,35 @@
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data';
 
+// Une page par projet qui a des « sections » dans src/data.ts
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return projects.filter((p) => p.sections).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
 ---
 <Base title={`${p.title} · Bilal Delais`} description={p.goal}>
-  <div slot="background" class="case-bg" aria-hidden="true" style="background-image:url('/media/voyage-still-3.jpg')"></div>
-  <main id="main" tabindex="-1" class="case">
+  <article class="case">
     <div class="wrap case-wrap">
       <a class="mono back" href="/#projets">← Tous les projets</a>
-      <p class="mono proj-cat">{p.cat}</p>
-      <h1>{p.title}</h1>
-      <p class="case-goal">{p.goal}</p>
-      <p class="mono case-credits">{p.credits}</p>
-      <div class="case-panel">
-        <section><h2>Le problème</h2><p>{p.context}</p></section>
-        <section><h2>La méthode</h2><p>{p.method}</p></section>
-        <section>
-          <h2>Les résultats</h2>
-          <ul class="case-results">{p.results.map((r) => <li>{r}</li>)}</ul>
+      <p class="mono proj-cat" style={`view-transition-name: cat-${p.slug}`}>{p.cat}</p>
+      <h1 style={`view-transition-name: title-${p.slug}`}>{p.title}</h1>
+      <p class="case-goal" data-reveal>{p.goal}</p>
+      <p class="mono case-credits" data-reveal>{p.credits}</p>
+
+      {p.sections.map((s, i) => (
+        <section data-reveal>
+          <h2>{s.title}</h2>
+          {s.text && <p>{s.text}</p>}
+          {s.list && <ul class="case-results">{s.list.map((r) => <li>{r}</li>)}</ul>}
+          {i === p.sections.length - 1 && p.tags && <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>}
         </section>
-        <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-accent" href={p.code} target="_blank" rel="noopener">Voir le code</a>
-        <a class="btn btn-ghost" href={p.paper} target="_blank" rel="noopener">Lire le papier (PDF)</a>
-        <a class="btn btn-ghost" href="/#projets">Retour aux projets</a>
+      ))}
+      <div class="cta-row" data-reveal>
+        {p.code ? <a class="btn btn-accent" href={p.code} target="_blank" rel="noopener">Voir le code</a> : <span class="mono case-note">{p.codeNote}</span>}
+        {p.paper && <a class="btn btn-ghost btn-ghost--dark" href={p.paper} target="_blank" rel="noopener">Lire le papier (PDF)</a>}
+        {p.links?.map((l) => <a class="btn btn-ghost btn-ghost--dark" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+        <a class="btn btn-ghost btn-ghost--dark" href="/#projets">Retour aux projets</a>
       </div>
     </div>
-  </main>
+  </article>
 </Base>

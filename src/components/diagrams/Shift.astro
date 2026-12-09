@@ -1,0 +1,39 @@
+---
+// Schéma : mesure du domain shift entre un dataset source et un dataset cible
+interface Props { uid: string }
+const { uid } = Astro.props;
+const A = `url(#${uid}-a)`;
+let seed = 4242;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cloud = (cx: number, cy: number) => Array.from({ length: 16 }, () => [+(cx + (rnd() - 0.5) * 70).toFixed(1), +(cy + (rnd() - 0.5) * 44).toFixed(1)]);
+const src = cloud(160, 180), tgt = cloud(275, 182);
+---
+<svg class="dg" viewBox="0 0 440 345" role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>Schéma : images source et cible encodées par ResNet-50, deux nuages de points dans l’espace latent, comparés par des classifieurs few-shot et des distances, combinés en un Domain Shift Index.</title>
+  <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
+  <g class="dg-note">
+    <text x="300" y="113">embeddings</text>
+    <text x="0" y="184">espace latent</text>
+    <text x="0" y="325">score interprétable</text>
+  </g>
+  <g class="dg-box">
+    <rect x="30" y="24" width="140" height="26" rx="13" /><text x="100" y="41">images source</text>
+    <rect x="270" y="24" width="140" height="26" rx="13" /><text x="340" y="41">images cible</text>
+    <rect x="150" y="96" width="140" height="26" rx="13" /><text x="220" y="113">ResNet-50</text>
+    <rect x="60" y="246" width="180" height="26" rx="13" /><text x="150" y="263">classifieurs few-shot</text>
+    <rect x="250" y="246" width="170" height="26" rx="13" /><text x="335" y="263">distances W1, MK-MMD</text>
+    <rect x="135" y="308" width="170" height="26" rx="13" /><text x="220" y="325">Domain Shift Index</text>
+  </g>
+  {src.map(([x, y]) => <circle cx={x} cy={y} r="3.2" fill="#669df6" />)}
+  {tgt.map(([x, y]) => <circle cx={x} cy={y} r="3.2" fill="#fff" stroke="#5f6368" />)}
+  <g class="dg-line">
+    <path d="M100 50C100 80 220 70 220 93" marker-end={A} />
+    <path d="M340 50C340 80 220 70 220 93" marker-end={A} />
+    <path d="M200 122L170 150" marker-end={A} />
+    <path d="M240 122L268 150" marker-end={A} />
+    <path d="M150 212V243" marker-end={A} />
+    <path d="M290 212V243" marker-end={A} />
+    <path d="M150 272C150 295 220 288 220 305" marker-end={A} />
+    <path d="M335 272C335 295 220 288 220 305" marker-end={A} />
+  </g>
+</svg>

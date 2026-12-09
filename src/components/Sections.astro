@@ -1,0 +1,203 @@
+---
+import SGP4 from './diagrams/SGP4.astro';
+import Shift from './diagrams/Shift.astro';
+import Anomaly from './diagrams/Anomaly.astro';
+import Method from './diagrams/Method.astro';
+import Loop from './diagrams/Loop.astro';
+import Nodule from './diagrams/Nodule.astro';
+import { site, orgs, pillars, metrics, projects, timeline, about, interests, work } from '../data';
+
+// Le schéma de chaque projet, affiché au survol de sa carte.
+// Le numéro de figure n'est pas écrit en dur : il suit l'ordre d'affichage des projets.
+const diagrams: Record<string, any> = { sgp4: SGP4, 'adaptation-de-domaine': Shift, nodulocc: Nodule, ariane: Anomaly };
+
+// Sur le site, pas de tiret long : « — » devient « · » et « – » devient « à » (les CV gardent les leurs)
+const plain = (s: string) => s.replaceAll(' — ', ' · ').replaceAll(' – ', ' à ');
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+  <!-- ORGS -->
+  <section class="orgs" aria-label="Organisations">
+    <div class="wrap orgs-row">
+      <span class="mono orgs-lab">Parcours forgé chez</span>
+      {orgs.map((o) => <span class="org" data-reveal>{o}</span>)}
+    </div>
+  </section>
+
+  <!-- PILIERS -->
+  <section class="section" id="expertise" aria-labelledby="exp-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--fig" data-reveal>
+        <div>
+          <p class="eyebrow mono">01 · Ce que je fais</p>
+          <h2 id="exp-title">Trois terrains, une même exigence : que ça tienne en conditions réelles.</h2>
+        </div>
+        <figure class="sec-fig"><Method uid="dg-method" /></figure>
+      </header>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <article class="pillar" data-reveal>
+            <span class="mono pillar-code">{p.code}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section class="metrics" aria-label="Quelques chiffres">
+    <div class="wrap metrics-grid">
+      {metrics.map((m) => (
+        <div class="metric" data-reveal>
+          <p class="metric-value">
+            <span>{m.pre}</span><span data-count={m.n}>{m.n}</span><span>{m.suf}</span>
+          </p>
+          <p class="metric-label">{m.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="section" id="projets" aria-labelledby="proj-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--split" data-reveal>
+        <div>
+          <p class="eyebrow mono">02 · Les preuves</p>
+          <h2 id="proj-title">Projets</h2>
+        </div>
+        <p class="sec-note">Travaux académiques, avec leur code quand il est public. Les missions client restent confidentielles.</p>
+      </header>
+      <div class="proj-layout">
+        <div class="proj-list">
+          {projects.map((p, i) => {
+            const F = diagrams[p.slug];
+            const Tag = p.locked ? 'div' : 'article';
+            const href = p.sections ? `/projets/${p.slug}` : undefined;
+            return (
+              <Tag class:list={['proj', { 'proj--locked': p.locked, 'is-active': i === 0 }]} data-reveal data-fig={p.slug}>
+                <span class="mono proj-cat" style={href && `view-transition-name: cat-${p.slug}`}>{p.cat}</span>
+                {p.badge && <span class="now-badge proj-badge">{p.badge}</span>}
+                <h3 style={href && `view-transition-name: title-${p.slug}`}>{href ? <a class="proj-main" href={href}>{p.title}</a> : p.title}</h3>
+                <p class="proj-goal">{p.goal}</p>
+                <div class="proj-card-fig"><F uid={`dg-card-${p.slug}`} /></div>
+                <p>{p.text}</p>
+                {p.tags && <ul class="tags">{p.tags.map((t) => <li class="mono">{t}</li>)}</ul>}
+                {href ? (
+                  <span class="proj-links mono">
+                    {p.code ? <a href={p.code} target="_blank" rel="noopener">Code ↗</a> : <span class="proj-soon">{p.codeNote}</span>}
+                    {p.paper && <a href={p.paper} target="_blank" rel="noopener">Papier ↗</a>}
+                    <span class="proj-read">Étude de cas <span aria-hidden="true">→</span></span>
+                  </span>
+                ) : (
+                  <span class="proj-more mono">Confidentiel</span>
+                )}
+              </Tag>
+            );
+          })}
+        </div>
+
+        <div class="proj-stage" data-reveal>
+          {projects.map((p, i) => {
+            const D = diagrams[p.slug];
+            return (
+              <figure class:list={['fig-panel', { 'is-active': i === 0 }]} data-panel={p.slug}>
+                <D uid={`dg-stage-${p.slug}`} />
+                <figcaption>
+                  <p class="mono proj-fig-num">Figure {i + 1} · {p.title}</p>
+                  <p class="proj-fig-text">{p.fig}</p>
+                  {p.sections ? <a class="proj-fig-link" href={`/projets/${p.slug}`}>Lire l’étude <span aria-hidden="true">→</span></a> : <span class="mono proj-fig-num">Étude de cas confidentielle</span>}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="section section--tint" id="parcours" aria-labelledby="tl-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--center" data-reveal>
+        <p class="eyebrow mono">03 · Le parcours</p>
+        <h2 id="tl-title">De la propulsion à l’IA, sans changer d’exigence.</h2>
+      </header>
+      <div class="tl-avatar" data-reveal><img src="/media/portrait.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /></div>
+      <ol class="timeline timeline--center" data-timeline>
+        <span class="tl-rail" aria-hidden="true"><span class="tl-fill"></span></span>
+        {timeline.map((t) => (
+          <li class:list={['tl-item', { 'tl-item--now': t.now }]}>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="mono tl-meta">{plain([t.dates.fr, t.siteWhere ?? t.where?.fr].filter(Boolean).join(' · '))}{t.now && <span class="now-badge">Actuel</span>}</p>
+            <h3>{plain(t.title.fr)} <span class="tl-org">· {t.org}</span></h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section" id="apropos" aria-labelledby="about-title">
+    <div class="wrap about">
+      <figure class="about-fig" data-reveal><Loop uid="dg-loop" /></figure>
+      <div data-reveal>
+        <p class="eyebrow mono">04 · Au-delà du code</p>
+        <h2 id="about-title">Ce qui me garde affûté.</h2>
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+        <ul class="tags">{interests.map((t) => <li class="mono">{cap(t.fr)}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAVAILLER AVEC MOI -->
+  <section class="section section--tint" id="travailler" aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow mono">05 · Travailler avec moi</p>
+        <h2 id="work-title">En poste ou en mission.</h2>
+      </header>
+      <div class="work">
+        {work.map((w) => (
+          <article class="pillar" data-reveal>
+            <span class="mono pillar-code">{w.code}</span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="work-cta" data-reveal><a class="btn btn-accent" href={`mailto:${site.email}`}>Écrire à {site.email}</a></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-inner" data-reveal>
+      <h2 id="contact-title" class="mono contact-lab">Contact</h2>
+      <a class="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="contact-links">
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true"> · </span>
+        <a href={site.github} target="_blank" rel="noopener">GitHub</a><span aria-hidden="true"> · </span>
+        <a href={site.cv} target="_blank" rel="noopener">CV</a><span aria-hidden="true"> · </span>
+        <a href={site.cvEn} target="_blank" rel="noopener">Resume (EN)</a>
+      </p>
+    </div>
+  </section>
+
+<script>
+  // Survol (ou focus clavier) d'une carte projet : affiche la figure correspondante
+  const cards = document.querySelectorAll<HTMLElement>('[data-fig]');
+  const panels = document.querySelectorAll<HTMLElement>('.fig-panel');
+  const show = (k?: string) => {
+    if (!k) return;
+    panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === k));
+    cards.forEach((c) => c.classList.toggle('is-active', c.dataset.fig === k));
+  };
+  cards.forEach((c) => {
+    c.addEventListener('pointerenter', () => show(c.dataset.fig));
+    c.addEventListener('focusin', () => show(c.dataset.fig));
+  });
+</script>

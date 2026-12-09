@@ -1,0 +1,31 @@
+---
+// Schéma de la section « Au-delà du code » : la boucle d'entraînement, comme pour un modèle
+interface Props { uid: string }
+const { uid } = Astro.props;
+const A = `url(#${uid}-a)`;
+const C = [220, 165], R = 105;
+const p = (deg: number) => [C[0] + R * Math.cos((deg * Math.PI) / 180), C[1] + R * Math.sin((deg * Math.PI) / 180)].map((v) => +v.toFixed(1));
+const nodes = [
+  { deg: -90, label: 'objectif' },
+  { deg: 0, label: 'plan' },
+  { deg: 90, label: 'entraînement' },
+  { deg: 180, label: 'mesure' },
+];
+const arcs = nodes.map((n) => { const a = p(n.deg + 24), b = p(n.deg + 66); return `M${a[0]} ${a[1]}A${R} ${R} 0 0 1 ${b[0]} ${b[1]}`; });
+---
+<svg class="dg" viewBox="0 0 440 330" role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>Schéma : une boucle objectif, plan, entraînement, mesure, puis retour à l’objectif. On mesure, on corrige, comme pour entraîner un modèle.</title>
+  <defs><marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#5f6368" stroke-width="1.2" /></marker></defs>
+  <g class="dg-line">{arcs.map((d) => <path d={d} marker-end={A} />)}</g>
+  <g class="dg-box">
+    {nodes.map((n) => { const [x, y] = p(n.deg); return <><rect x={x - 52} y={y - 13} width="104" height="26" rx="13" /><text x={x} y={y + 4}>{n.label}</text></>; })}
+  </g>
+  <text class="dg-center" x="220" y="160">on mesure,</text>
+  <text class="dg-center" x="220" y="178">on corrige.</text>
+  <g class="dg-note">
+    <text x="282" y="64">viser l’orbite</text>
+    <text class="c" x="325" y="199">course, récupération</text>
+    <text class="c" x="220" y="309">musculation 4× / semaine</text>
+    <text class="c" x="115" y="199">marathon : 4h21</text>
+  </g>
+</svg>

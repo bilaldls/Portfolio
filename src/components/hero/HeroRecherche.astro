@@ -1,0 +1,44 @@
+---
+// Accueil : fond blanc, grand titre, photo sur le côté
+import { site } from '../../data';
+
+const links = [
+  { label: 'GitHub', href: site.github },
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'CV', href: site.cv },
+];
+---
+<section class="hero hero--r" aria-labelledby="hero-title">
+  <div class="wrap r-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title" data-split>{site.heroTitle}</h1>
+      <p class="r-sub" data-hero-fade>{site.heroSub}</p>
+      <div class="r-cta" data-hero-fade>
+        <a class="btn btn-accent" href="#travailler">Travailler avec moi</a>
+        <p class="r-links">
+          {links.map((l, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={l.href} target="_blank" rel="noopener">{l.label}</a></>)}
+        </p>
+      </div>
+    </div>
+
+    <figure class="r-photo" data-hero-art>
+      <img src="/media/portrait.webp" alt="Portrait de Bilal Delais" width="720" height="900" fetchpriority="high" decoding="async" />
+    </figure>
+  </div>
+</section>
+
+<style is:global>
+  .hero--r { background: #fff; color: var(--ink); min-height: 88svh; padding: 130px 0 90px; }
+  /* Fond blanc : le bouton reprend l'accent sombre du reste du site */
+  .hero.hero--r { --accent: #202124; --accent-hover: #3c4043; --on-accent: #fff; }
+  .r-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; }
+  .hero--r .hero-title { font-size: clamp(44px, 5.6vw, 76px); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; max-width: 15ch; margin-bottom: 22px; }
+  .r-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 46ch; margin: 0 0 30px; }
+  .r-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
+  .r-links { font-size: 18px; color: var(--ink-2); margin: 0; }
+  .r-links a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .r-links a:hover { text-decoration-thickness: 2px; }
+  .r-photo { margin: 0; justify-self: center; width: 240px; }
+  .r-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+  @media (max-width: 900px) { .r-grid { grid-template-columns: 1fr; gap: 40px; } .r-photo { justify-self: start; width: 132px; order: -1; } }
+</style>
