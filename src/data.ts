@@ -51,7 +51,7 @@ export const metrics = typo([
   { n: 300, pre: '~', suf: '', label: 'essais moteurs analysés chez ArianeGroup' },
   { n: 13, pre: '', suf: '', label: 'jeux de données comparés pour mesurer le domain shift' },
   ...(DEVIS_DIVISE_PAR_DEUX ? [{ n: 50, pre: '−', suf: ' %', label: 'de temps passé sur les devis, chez un client en production' }] : []),
-  { n: 17, pre: '', suf: ' km', label: 'd’erreur SGP4 de référence sur l’ISS, à corriger par IA' },
+  { n: 85, pre: '', suf: ' m', label: 'd’écart médian SGP4 sur l’ISS, contre 4,1 km avant la correction d’un bug de données' },
 ]);
 
 // ───────── Projets (site, puis lignes du CV) ─────────
@@ -182,29 +182,32 @@ export const projects: Project[] = typo([
   {
     slug: 'sgp4',
     cat: 'Aérospatial · Deep learning',
-    title: 'Corriger le propagateur orbital SGP4',
-    goal: 'Améliorer la précision des prédictions de trajectoires orbitales.',
-    text: 'Apprentissage du résidu d’erreur de SGP4 sur données TLE (ISS, Hubble). Seul l’encodeur Transformer corrige l’erreur de façon stable et physiquement cohérente.',
-    tags: ['TensorFlow', 'Transformer', 'LSTM', 'TLE'],
-    fig: 'Plutôt que de remplacer SGP4, un Transformer apprend son erreur résiduelle sur une fenêtre glissante de positions, puis l’ajoute à la prédiction.',
-    code: 'https://github.com/bilaldls/IMT_DeepL_project',
+    title: 'Corriger le propagateur SGP4, puis auditer le résultat',
+    goal: 'Apprendre l’erreur d’un propagateur orbital, puis vérifier ce que cette erreur mesurait vraiment.',
+    text: 'Des modèles MLP, LSTM et Transformer entraînés sur le résidu d’erreur de SGP4 (ISS, Hubble). En reprenant le pipeline, j’ai trouvé un bug de synchronisation dans nos données : l’écart médian sur l’ISS passe de 4,1 km à 0,085 km. Les résultats du rapport ne valent donc pas correction de SGP4.',
+    tags: ['PyTorch', 'LSTM', 'JPL Horizons', 'pytest'],
+    fig: 'Le protocole de 2025 : un Transformer apprend l’erreur résiduelle de SGP4 sur une fenêtre glissante de positions, puis l’ajoute à la prédiction. L’audit de 2026 montre que ce résidu venait surtout de nos données.',
+    code: 'https://github.com/bilaldls/IMT_DeepLearning_project',
     paper: '/assets/reports/sgp4.pdf',
-    credits: 'Travail académique, IMT Mines Alès · B. Delais, L. Igoho Zephir, L. Vasseur, C. Vial · décembre 2025',
+    credits: 'Travail académique, IMT Mines Alès · B. Delais, L. Igoho Zephir, L. Vasseur, C. Vial · décembre 2025, pipeline repris en 2026',
     sections: [
-      { title: 'Le problème', text: 'Le pipeline opérationnel TLE + SGP4 est rapide et robuste, mais ses modèles de forces simplifiés dérivent : pour l’ISS, l’erreur de position atteint plusieurs kilomètres après quelques heures de propagation.' },
-      { title: 'La méthode', text: 'Plutôt que de remplacer SGP4, on apprend une correction du résidu (dx, dy, dz) dans l’espace cartésien, par rapport aux éphémérides haute précision de JPL Horizons. Benchmark MLP, LSTM et encodeur Transformer sur fenêtres temporelles glissantes.' },
+      { title: 'Le problème', text: 'Le couple TLE + SGP4 est le standard pour prédire la position d’un satellite : rapide et robuste, mais avec des modèles de forces simplifiés. L’idée de départ : plutôt que de remplacer SGP4, apprendre son erreur résiduelle et l’ajouter à sa prédiction.' },
+      { title: 'Le protocole de 2025', text: 'On apprend le résidu (dx, dy, dz) dans l’espace cartésien, par rapport aux éphémérides de JPL Horizons, pour l’ISS et Hubble. Benchmark MLP, LSTM/GRU et encodeur Transformer sur fenêtres temporelles glissantes. Dans le rapport de décembre 2025, le Transformer donnait les meilleurs résultats.' },
       {
-        title: 'Les résultats',
+        title: 'Ce que l’audit de 2026 a trouvé',
         list: [
-          'Erreur 3D de référence de SGP4 : environ 17 km pour l’ISS (médiane environ 4 km), 4,4 km pour Hubble.',
-          'Les MLP sont instables et amplifient parfois l’erreur. Les LSTM n’apportent qu’un gain modeste.',
-          'L’encodeur Transformer est le seul à corriger de façon stable et généralisable, surtout sur la composante along-track.',
+          'Un bug de synchronisation : SGP4 était propagé à un instant tronqué à la seconde, alors que Horizons recevait l’instant exact. À environ 7,7 km/s pour l’ISS, cela crée un décalage artificiel le long de la trajectoire, jusqu’à 7,6 km environ.',
+          'Une fois le bug corrigé, l’écart médian entre SGP4 et Horizons passe de 4,10 km à 0,085 km pour l’ISS, et de 3,32 km à 0,061 km pour Hubble.',
+          'Le RMSE de l’ISS reste autour de 17 km : il est dominé par quelques pics (jusqu’à 264 km environ), très probablement des manœuvres, pas par la dérive du propagateur.',
+          'Horizons n’est pas une référence indépendante pour ces objets : à l’époque du TLE, l’écart avec SGP4 est de l’ordre du mètre. L’« erreur » mesurée ressemble à la différence entre deux TLE successifs, pas à l’erreur physique de SGP4.',
         ],
       },
+      { title: 'Ce que ça change', text: 'Les modèles du rapport, dont le Transformer, ont appris en grande partie cet artefact : leurs résultats ne se lisent pas comme une correction de SGP4. Pour poser le problème correctement, il faut une référence indépendante des TLE (par exemple les orbites précises de satellites suivis par GNSS) et un traitement explicite des manœuvres.' },
+      { title: 'Ce que contient le dépôt', text: 'Le pipeline corrigé, les jeux de données ISS et Hubble corrigés, un script qui répare les anciens jeux, et des tests pytest : lecture des TLE, horodatage sous la seconde, cohérence des données. Le code du Transformer du rapport n’y figure pas.' },
     ],
     cv: {
-      fr: '**Correction du propagateur orbital SGP4 par deep learning** — apprentissage du résidu d’erreur sur données TLE (ISS, Hubble) ; benchmark MLP / LSTM / Transformer, l’encodeur Transformer corrigeant l’erreur de façon stable et physiquement cohérente.',
-      en: '**Deep-learning correction of the SGP4 orbital propagator** — learning the residual error on TLE data (ISS, Hubble); MLP / LSTM / Transformer benchmark, with the Transformer encoder correcting the error in a stable, physically consistent way.',
+      fr: '**Correction du propagateur orbital SGP4 par deep learning, puis audit du résultat** — benchmark MLP / LSTM / Transformer sur le résidu d’erreur (ISS, Hubble) ; en reprenant le pipeline, bug de synchronisation trouvé et corrigé dans les données (écart médian ISS : 4,1 km → 0,085 km), avec tests.',
+      en: '**Learning to correct the SGP4 orbital propagator, then auditing the result** — MLP / LSTM / Transformer benchmark on the residual error (ISS, Hubble); revisiting the pipeline, found and fixed a time-synchronisation bug in the data (median ISS gap: 4.1 km → 0.085 km), with tests.',
     },
   },
   {
