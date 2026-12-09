@@ -1,6 +1,5 @@
 // Contenu du site ET du CV : un seul endroit à modifier.
 // Le site (src/) et le gabarit du CV (scripts/cv.mjs, commande « npm run cv ») lisent ce fichier.
-// À valider avant publication : mention de Charlie Finance (accord d'Alex).
 
 type L = { fr: string; en: string };
 
@@ -18,8 +17,7 @@ const typo = <T>(v: T): T =>
 // ───────── Interrupteur (une ligne à changer) ─────────
 
 // Ochralab : « temps hebdomadaire de gestion des devis divisé par deux ».
-// TODO [À CONFIRMER] : chiffre à confirmer par Bilal. Passer à false pour le retirer :
-// il disparaît du site (bandeau de chiffres, parcours) et des deux CV.
+// Passer à false pour retirer ce chiffre : il disparaît du site (bandeau de chiffres, parcours) et des deux CV.
 export const DEVIS_DIVISE_PAR_DEUX = true;
 
 // ───────── Identité ─────────
@@ -84,7 +82,6 @@ type Project = {
 
 export const projects: Project[] = typo([
   {
-    // Projet en cours, dépôt privé : rien n'est affirmé au-delà de la conception (aucun résultat chiffré).
     slug: 'ecss-rag',
     cat: 'Agents IA · RAG',
     badge: 'En cours',
@@ -96,9 +93,6 @@ export const projects: Project[] = typo([
     soon: 'Code et démo bientôt en ligne',
   },
   {
-    // Règles de rédaction : aucun classement, aucun chiffre de performance ;
-    // l'encodeur est GELÉ (ce n'est pas un fine-tuning de bout en bout).
-    // TODO [À CONFIRMER] : la suite du texte s'ajoute quand Bilal le dit (elle est gardée hors du dépôt).
     slug: 'nodulocc',
     cat: 'Imagerie médicale · Vision',
     title: 'Détecter et localiser des nodules pulmonaires',
@@ -144,7 +138,6 @@ export const projects: Project[] = typo([
         title: 'Ce qui reste à démontrer',
         text: 'Le pipeline a été développé pendant le challenge, mais lancé seulement sur une partie des données : il ne figure pas dans le rapport officiel. Restent à mesurer la localisation, et les ablations, dont une variante qui dégèle les deux derniers blocs du transformer avec un faible learning rate.',
       },
-      // TODO [À CONFIRMER] : section « Ce que j'ai appris », à écrire avec les mots de Bilal (rien n'est inventé ici).
     ],
     links: [
       { label: 'Site du challenge', href: 'https://gt-i2mdp.github.io/website/nodule_challenge.html' },
@@ -215,7 +208,6 @@ export const projects: Project[] = typo([
     },
   },
   {
-    // ArianeGroup : rien au-delà de ce qui est déjà public ici (pas de résultat chiffré, pas de données).
     slug: 'ariane',
     locked: true,
     cat: 'Industrie · Séries temporelles',
@@ -244,7 +236,6 @@ type Entry = {
 };
 
 const charlie: Entry = {
-  // Mission entièrement confidentielle : l'intitulé, les dates et cette phrase générique. Rien d'autre.
   now: true,
   title: { fr: 'Ingénieur IA freelance', en: 'Freelance AI Engineer' },
   org: 'Charlie Finance',
@@ -278,7 +269,6 @@ const ochralab: Entry = {
 };
 
 const ariane: Entry = {
-  // ArianeGroup : rien au-delà de ce qui est déjà public (pas de résultat chiffré, pas de données).
   title: { fr: 'Ingénieur IA / Data Science, systèmes propulsifs — stage de fin d’études', en: 'AI / Data Science Engineer, propulsion systems — final-year internship' },
   org: 'ArianeGroup',
   dates: { fr: 'Mars – juil. 2026', en: 'Mar. – Jul. 2026' },
@@ -320,7 +310,6 @@ const agena: Entry = {
   dates: { fr: 'Août – déc. 2024', en: 'Aug. – Dec. 2024' },
   where: { fr: 'Talence', en: 'Talence' },
   text: 'Modèles 3D de composants propulsifs et pilotage de la campagne d’assemblage du banc d’essai.',
-  // TODO [À CONFIRMER] : une phrase sur ce que j'y ai fait, pour le CV. En attendant, le CV garde l'en-tête seul.
   bullets: { fr: [], en: [] },
 };
 
